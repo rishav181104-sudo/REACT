@@ -335,3 +335,25 @@ Note :- if child want to communicate with the parent , it is done via (Emit Even
 4. Dispatch Function: Actions are triggered using the dispatch function, which calls the reducer with the current state and the specified action.
 5. Use Cases: Ideal for handling state in large components or situations where the upcoming state relies on the previous one.
 6. Predictable State Management: Its structured approach leads to more predictable and maintainable state management.
+
+
+38. Data fetching using Fetch
+FETCH API IN JAVASCRIPT
+Grabbing data from remote resources
+1. fetch: Modern JavaScript API for network requests.
+2. Promise-Based: Returns a Promise with a Response object.
+3. Usage: Default is GET. For POST use method: 'POST'
+4. Response: Use .then() and response.json() for JSON data.
+5. Errors: Doesn't reject on HTTP errors. Check response.ok.
+6. Headers: Managed using the Headers API.  
+
+
+39. The useEffect Hook
+1. In function-based components, useEffect handles side effects like data fetching or event listeners.
+2. useEffect runs automatically after every render by default.
+3. By providing a dependency array, useEffect will only run when specified variables change. An empty array means the effect runs once.
+4. Multiple useEffect hooks can be used in a single component for organizing different side effects separately.
+useEffect Second Argument
+[] → Run at initial render
+...nothing... → Run at initial render → Run after every render (partially obscured)
+[ data ] → Run at initial render → (partially obscured)
