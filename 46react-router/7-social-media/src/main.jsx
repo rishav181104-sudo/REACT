@@ -1,10 +1,23 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
+import ReactDOM from 'react-dom/client'
+import { RouterProvider ,  createBrowserRouter } from 'react-router-dom'
+import App from './routes/App.jsx'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import CreatePost, { createPostAction } from './components/CreatePost.jsx';
+import PostList, { postLoader }  from './components/PostList.jsx';
 
-createRoot(document.getElementById('root')).render(
+const router = createBrowserRouter([
+  {path: "/",
+   element: <App/>, 
+   children:[ 
+    {path: "/", element:<PostList/> , loader:postLoader},
+    {path: "/create-post", element:<CreatePost/>, action: createPostAction }
+  ],
+},
+])
+
+ReactDOM.createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <RouterProvider router={router}/>
   </StrictMode>,
 )

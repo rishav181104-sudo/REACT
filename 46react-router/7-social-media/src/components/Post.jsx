@@ -3,7 +3,7 @@ import { MdDelete } from "react-icons/md";
 import { PostList } from "../store/post-list-store";
 
 const Post = ({ post }) => {
-  const {deletePost}= useContext(PostList);
+  const { deletePost } = useContext(PostList);
 
 
 
@@ -11,7 +11,7 @@ const Post = ({ post }) => {
     <div className="card post-card" style={{ width: "30rem" }}>
       <div className="card-body">
         <h5 className="card-title">{post.title}
-          <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill border border-bg theme-danger" onClick={()=>deletePost(post.id)}>
+          <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill border border-bg theme-danger" onClick={() => deletePost(post.id)}>
             <MdDelete />
           </span>
         </h5>
@@ -23,7 +23,9 @@ const Post = ({ post }) => {
           ))}
         </div>
         <div className="alert theme-success reactions" role="alert">
-          <p>This Post has been reacted by : {post.reactions.likes} People</p>
+          <p>
+            This Post has been reacted by : {post.reactions?.likes ?? post.reactions ?? 0} People
+          </p>
         </div>
       </div>
     </div>

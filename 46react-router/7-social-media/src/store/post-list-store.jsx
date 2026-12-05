@@ -1,9 +1,8 @@
-import { createContext, useReducer } from "react";
+import { createContext, useEffect, useReducer, useState } from "react";
 
 export const PostList = createContext({
   postList: [],
   addPost: () => { },
-  addInitilPosts: () => { },
   deletePost: () => { },
 
 });
@@ -23,17 +22,10 @@ const postListReducer = (currPostList, action) => {
 const PostListProvider = ({ children }) => {
   const [postList, dispatchPostList] = useReducer(postListReducer, []);
 
-  const addPost = (userId, postTitle, postBody, reactions, tags) => {
+  const addPost = (post) => {
     dispatchPostList({
       type: 'ADD_POST',
-      payload: {
-        id: Date.now(),
-        title: postTitle,
-        body: postBody,
-        reactions: reactions,
-        userId: userId,
-        tags: tags,
-      }
+      payload: post,
     })
   };
 
@@ -41,7 +33,7 @@ const PostListProvider = ({ children }) => {
     dispatchPostList({
       type: 'ADD_INITIAL_POSTS',
       payload: {
-       posts
+        posts
       }
     })
   };
@@ -52,16 +44,15 @@ const PostListProvider = ({ children }) => {
       payload: {
         postId,
       },
-
-    })
+    });
+    [dispatchPostList]
   }
-
-
+  
   return <PostList.Provider value={
     {
       postList,
+
       addPost,
-      addInitilPosts,
       deletePost,
       // these all three are objects that we are passing to the context provider so that we can use them in them 
     }

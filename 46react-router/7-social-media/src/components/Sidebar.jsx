@@ -1,4 +1,6 @@
-const Sidebar = ({ selectedTab, setSelectedTab }) => {
+import { Link } from "react-router-dom";
+
+const Sidebar = () => {
 
 
   return (
@@ -14,28 +16,26 @@ const Sidebar = ({ selectedTab, setSelectedTab }) => {
       <hr />
 
       <ul className="nav flex-column align-items-start mb-auto">
-        <li className="nav-item"
-          onClick={() => {
-            setSelectedTab("Home")
-          }}>
-          <a
-            href="#"
-            className={`nav-link text-white false${selectedTab === "Home" && "active"}`} aria-current="page">
+        <li className="nav-item">
+          <Link
+            to="/"
+            className="nav-link text-white false"
+            aria-current="page">
+
             <svg className="bi pe-none me-2" width="16" height="16" aria-hidden="true">
               <use xlinkHref="#home" href="#home"></use>
             </svg>
             Home
-          </a>
+          </Link>
         </li>
-        <li onClick={() => {
-          setSelectedTab("Create Post")
-        }}>
-          <a href="#" className={`nav-link text-white ${selectedTab === "Create Post" && "active"}`}>
+        <li>
+          <Link to="/create-post"
+            className="nav-link text-white ">
             <svg className="bi pe-none me-2" width="16" height="16" aria-hidden="true">
               <use xlinkHref="#speedometer2" href="#speedometer2"></use>
             </svg>
             Create Post
-          </a>
+          </Link>
         </li>
 
       </ul>

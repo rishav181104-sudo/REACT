@@ -1,70 +1,69 @@
 import { useContext, useRef } from "react";
 import { PostList } from "../store/post-list-store";
+import { useNavigate } from "react-router-dom";
+import { Form , redirect} from "react-router-dom";
 
 const CreatePost = () => {
-  const { addPost } = useContext(PostList);
+  // const { addPost } = useContext(PostList);
 
-  const userIDElement = useRef();
-  const postTitleElement = useRef();
-  const postBodyElement = useRef();
-  const reactionsElement = useRef();
-  const tagsElement = useRef();
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const userId = userIDElement.current.value;
-    const postTitle = postTitleElement.current.value;
-    const postBody = postBodyElement.current.value;
-    const reactions = reactionsElement.current.value;
-    const tags = tagsElement.current.value.split(' ');
-
-    userIDElement.current.value = "";
-    postTitleElement.current.value = "";
-    postBodyElement.current.value = "";
-    reactionsElement.current.value = "";
-    tagsElement.current.value = "";
-
-
-    addPost(userId, postTitle, postBody, reactions, tags);
-  }
 
   return (
-    <form className="create-post" onSubmit={handleSubmit}>
-
-
+    <Form method="POST" className="create-post" >
       <div className="mb-3">
         <label htmlFor="userId" className="form-label">Enter Your User Id here</label>
-        <input type="text" ref={userIDElement} className="form-control" id="userId" placeholder="Your User Id" />
+        <input type="text" name="userId" className="form-control" id="userId" placeholder="Your User Id" />
       </div>
 
 
       <div className="mb-3">
         <label htmlFor="title" className="form-label">Post Title</label>
-        <input type="text" ref={postTitleElement} className="form-control" id="title" placeholder="How are you feeling today..." />
+        <input type="text" name="title" className="form-control" id="title" placeholder="How are you feeling today..." />
       </div>
 
 
       <div className="mb-3">
         <label htmlFor="body" className="form-label">Post Content</label>
-        <textarea type="text" rows="4" ref={postBodyElement} className="form-control" id="body" placeholder="Tell us more about it.." />
+        <textarea type="text" rows="4" name="body" className="form-control" id="body" placeholder="Tell us more about it.." />
       </div>
 
 
       <div className="mb-3">
         <label htmlFor="reactions" className="form-label">Reactions</label>
-        <input type="text" ref={reactionsElement} className="form-control" id="reactions" placeholder="How many people reacted too this post" />
+        <input type="text" name="reactions" className="form-control" id="reactions" placeholder="How many people reacted too this post" />
       </div>
 
 
 
       <div className="mb-3">
         <label htmlFor="tags" className="form-label">Enter your hashtags here</label>
-        <input type="text" ref={tagsElement} className="form-control" id="tags" placeholder="please enter y tags using space" />
+        <input type="text" name="tags" className="form-control" id="tags" placeholder="please enter y tags using space" />
       </div>
 
       <button type="submit" className="btn-solid theme-primary">Post</button>
-    </form>
+    </Form>
   );
+};
+
+export async function createPostAction(data) {
+  const formData = await data.request.formData();
+  const postData = Object.fromEntries(formData);
+  postData.tags = postData.tags.split(" ");
+  console.log(postData);
+  
+
+  
+  fetch('https://dummyjson.com/posts/add', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(postData),
+    })
+    .then(res => res.json())
+    .then((post) => {
+      console.log(post);
+      
+    });
+
+  return redirect("/")
 };
 
 export default CreatePost;
