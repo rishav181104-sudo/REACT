@@ -357,3 +357,188 @@ useEffect Second Argument
 [] → Run at initial render
 ...nothing... → Run at initial render → Run after every render (partially obscured)
 [ data ] → Run at initial render → (partially obscured)
+
+
+# Commands used for git push and git commit
+  git add . -> git commit -m "Describe your changes" -> git push
+
+# Commands used to view git history ...
+  * git log --oneline 
+  * git log
+
+
+41. The useEffect Hook Cleanup
+Returning a function from useEffect allows for cleanup, ideal for removing event listeners.  
+useEffect(() => {
+  const timerID = setInterval(() => {
+    // do something
+  }, 1000);
+
+  // This is the cleanup function
+  return () => {
+    clearInterval(timerID);
+  };
+}, []);
+
+42. Advanced useEffect
+* Junior (Without Cleanup / Abort)
+useEffect(() => {
+  fetch(`/api/users/${id}`)
+    .then((res) => res.json())
+    .then((data) => {
+      setUser(data);
+    });
+}, [id]);
+
+ *  Pro (With AbortController)
+useEffect(() => {
+  const controller = new AbortController();
+  const signal = controller.signal;
+
+  fetch(`/api/users/${id}`, { signal })
+    .then((res) => res.json())
+    .then((data) => {
+      setUser(data);
+    });
+
+  return () => {
+    controller.abort();
+  };
+}, [id]);
+
+43. The useCallback Hook
+Memoization: Preserves function across renders to prevent unnecessary re-renders.
+Optimization: Enhances performance in components with frequent updates.
+Dependency Array: Recreates the function only when specific dependencies change.
+Event Handlers: Used to keep consistent function references for child components.
+With useEffect: Prevents infinite loops by maintaining function references. 
+
+ * Syntax:useCallback(callback, [...dependencies]);
+      Pass the callback function as the first argument.  
+      Set the dependencies in the array as the second argument. 
+
+
+# The useMemo Hook
+1. Memoization: useMemo caches the result of expensive calculations to enhance performance.
+2. Re-computation: Only re-computes the memoized value when specific dependencies change.
+3. Optimization: Helps prevent unnecessary recalculations, improving component rendering efficiency.
+4. Dependency Array: Uses an array of dependencies to determine when to recompute the cached value.
+5. Comparison with useCallback: While useCallback memoizes functions, useMemo memoizes values or results of functions.
+6. Best Use: Ideal for intensive computations or operations that shouldn't run on every render.  
+* Syntax Comparison:// useCallback
+useCallback(() => {
+  function(a, b)
+}, [a, b]);
+
+// useMemo
+useMemo(() => {
+  // ...
+  return value;
+}, [dependency]);
+
+
+45. Custom Hooks
+1. Reusable Logic: Custom hooks allow you to extract and reuse component logic across multiple components.
+2. Naming Convention: Typically start with "use" (e.g., useWindowSize, useFetch).
+3. Combining Hooks: Custom hooks can combine multiple built-in hooks like useState, useEffect, and others.
+4. Sharing State: Enables sharing of stateful logic without changing component hierarchy.
+5. Isolation: Helps in isolating complex logic, making components cleaner and easier to maintain.
+6. Custom Return Values: Can return any value (arrays, objects, or any other data type) based on requirements.  
+ * Examples:const [value, toggle] = useToggle(true)
+
+const [value, { on, off, toggle }] = useBoolean(true)
+
+46. Submitting data with Fetch
+
+fetch('http://example.com/users.json', { // http path (Endpoint)
+  headers: { "Content-Type": "application/json; charset=utf-8" }, //Headers
+  method: 'POST', // Method, which is the type of request we want to make
+  body: JSON.stringify({ //Data we want to send to our database
+    username: 'Jorge',
+    email: 'jorge@example.com',
+  })
+})
+  .then(response => response.json()) //Defines the response type
+  .then(data => console.log(data)); //Gets the response type
+
+
+#  React Router
+
+1. Installation: Use npm install react-router-dom.
+2. We are going to use the latest version which is 6+
+3. RouterProvider: Wraps the app for routing capabilities.
+4. createBrowserRouter: helps creating the mapping for router provider.
+5. Declarative Routing: Easily define application routes.
+6. Routes are React components.
+
+ * What's New in 6.4?
+v6.4 is our most exciting release yet with new data abstractions for reads, writes, and navigation hooks to easily keep your UI in sync with your data. The new feature overview will catch you up.
+ * I'm New
+Start with the tutorial. It will quickly introduce you to the primary features of React Router: from configuring routes, to loading and mutating data, to pending and optimistic UI.
+ * I'm on v5
+The migration guide will help you migrate incrementally and keep shipping along the way. Or, do it all in one yolo commit! Either way, we've got you covered to start using the new features right away.
+ * I'm Stuck!
+Running into a problem? Chances are you're not the first! Explore common questions about React Router v6. 
+
+#  Layout Routes
+
+export default function Router() {
+  return useRoutes([
+    {
+      path: '/dashboard',
+      element: <DashboardLayout />,
+      children: [
+        { element: <Navigate to="/dashboard/app" replace /> },
+        { path: 'app', element: <DashboardApp /> },
+        { path: 'user', element: <User /> },
+        { path: 'products', element: <Products /> },
+        { path: 'blog', element: <Blog /> }
+      ]
+    },
+    {
+      path: '/',
+1. Layout Routes help us to use shared elements
+2. Outlet component is used to render the children at the correct places  
+
+
+# Route Links
+
+import { useNavigate } from "react-router-dom"; // v6
+
+const Component = () => {
+  // Triggers re-renders on every path change
+  const navigate = useNavigate();
+
+  ...
+}
+
+
+# Data fetching using loader
+
+1. Loader method can be used to load data before a particular route is executed.
+2. The loader method must return the data that is loaded or promise.
+3. Data is available in component and all the child components.
+4. useLoaderData hook can be used to get the fetched data.
+5. Loading state can also be used.
+PageB.jsx
+
+import { useLoaderData } from 'react-router-dom'
+
+export function loader() {
+  return fetch("/api/data")
+    .then(response => response.json());
+}
+
+export default function PageB() {
+  const data = useLoaderData()
+  // use the data accordi
+}
+
+# Submitting data using action
+
+1. Action method can be used to perform an action on submission of Forms.
+2. Custom Form component need to be used along with name attribute for all inputs.
+3. Action function will get an data object. To generate correct request object method="post" attribute should be used.
+4. Data.request.formData() method can be used to get form data Object.
+5. Object.fromEntries(formData) can be used to get actual input data.
+6. redirect() response can be returned for navigation after submission.
